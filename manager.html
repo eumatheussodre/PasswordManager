@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Cofre Local — Gerenciador</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="bar" style="border-radius: 12px; border: 1px solid var(--border)">
+        <span class="brand"><span class="logo"></span> Cofre Local</span>
+        <span class="count-pill" id="count">0 itens</span>
+      </header>
+
+      <div class="banner">
+        <span>⚠️</span>
+        <span
+          ><b>Protótipo sem criptografia.</b> As senhas abaixo estão salvas em texto
+          claro no armazenamento deste navegador. Use apenas para estudo/teste.</span
+        >
+      </div>
+
+      <div class="toolbar" style="padding-left: 0; padding-right: 0">
+        <div class="search">
+          <span>🔍</span>
+          <input id="search" type="text" placeholder="Buscar…" />
+        </div>
+        <button class="primary" id="btn-add">＋ Adicionar</button>
+        <button id="btn-import">⬆️ Importar CSV</button>
+        <button class="ghost" id="btn-export">⬇️ Exportar</button>
+        <button class="danger" id="btn-clear">🗑 Limpar tudo</button>
+      </div>
+
+      <div id="table-wrap"></div>
+      <p class="hint" style="margin-top: 14px">
+        Formato de importação esperado (LastPass):
+        <span class="mono">url, username, password, totp, extra, name, grouping, fav</span>
+      </p>
+
+      <input id="file-input" type="file" accept=".csv,text/csv" hidden />
+    </div>
+
+    <!-- Add / edit modal -->
+    <div class="modal-backdrop" id="modal">
+      <div class="modal">
+        <h3 id="modal-title">Adicionar senha</h3>
+        <input type="hidden" id="f-id" />
+        <div class="form-row">
+          <label class="lbl">Nome</label><input id="f-name" type="text" />
+        </div>
+        <div class="form-row">
+          <label class="lbl">Site (URL)</label><input id="f-url" type="text" />
+        </div>
+        <div class="form-row">
+          <label class="lbl">Usuário</label><input id="f-username" type="text" />
+        </div>
+        <div class="form-row">
+          <label class="lbl">Senha</label><input id="f-password" type="text" />
+        </div>
+        <div class="modal-actions">
+          <button class="ghost" id="modal-cancel">Cancelar</button>
+          <button class="primary" id="modal-save">Salvar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="lib/csv.js"></script>
+    <script src="lib/store.js"></script>
+    <script src="manager.js"></script>
+  </body>
+</html>

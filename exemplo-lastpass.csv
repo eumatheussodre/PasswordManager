@@ -1,0 +1,7 @@
+url,username,password,totp,extra,name,grouping,fav
+https://mail.google.com,voce@gmail.com,SenhaGmail!23,,,Gmail,Pessoal,1
+https://github.com,seu-usuario,Gh#Secreta2024,,Conta de trabalho,GitHub,Trabalho,0
+https://www.netflix.com,voce@gmail.com,"Net,flix""99",,,Netflix,Streaming,0
+https://banco.exemplo.com,000123456,Banco@Forte1,,"Agência 0001
+Conta 12345-6",Banco Exemplo,Financeiro,1
+https://amazon.com.br,voce@gmail.com,Amz0nBR#pass,,,Amazon,Compras,0

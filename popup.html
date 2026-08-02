@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Cofre Local</title>
+  </head>
+  <body>
+    <div class="popup">
+      <header class="bar">
+        <span class="brand"><span class="logo"></span> Cofre Local</span>
+        <span class="count-pill" id="count">0 itens</span>
+      </header>
+
+      <div class="banner">
+        <span>⚠️</span>
+        <span><b>Protótipo:</b> senhas ficam sem criptografia neste navegador. Não use senhas críticas.</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="search">
+          <span>🔍</span>
+          <input id="search" type="text" placeholder="Buscar por nome, site ou usuário…" />
+        </div>
+        <button class="icon" id="btn-add" title="Adicionar senha">＋</button>
+      </div>
+
+      <div class="list" id="list"></div>
+
+      <div class="footer">
+        <button id="btn-import">⬆️ Importar CSV</button>
+        <button id="btn-export" class="ghost">⬇️ Exportar</button>
+        <span class="spacer"></span>
+        <button id="btn-manager" class="ghost" title="Abrir página completa">⤢</button>
+      </div>
+
+      <input id="file-input" type="file" accept=".csv,text/csv" hidden />
+    </div>
+
+    <!-- Add / edit modal -->
+    <div class="modal-backdrop" id="modal">
+      <div class="modal">
+        <h3 id="modal-title">Adicionar senha</h3>
+        <input type="hidden" id="f-id" />
+        <div class="form-row">
+          <label class="lbl">Nome</label>
+          <input id="f-name" type="text" placeholder="Ex.: Gmail" />
+        </div>
+        <div class="form-row">
+          <label class="lbl">Site (URL)</label>
+          <input id="f-url" type="text" placeholder="https://…" />
+        </div>
+        <div class="form-row">
+          <label class="lbl">Usuário</label>
+          <input id="f-username" type="text" placeholder="email ou login" />
+        </div>
+        <div class="form-row">
+          <label class="lbl">Senha</label>
+          <input id="f-password" type="text" placeholder="senha" />
+        </div>
+        <div class="modal-actions">
+          <button class="ghost" id="modal-cancel">Cancelar</button>
+          <button class="primary" id="modal-save">Salvar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="lib/csv.js"></script>
+    <script src="lib/store.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
